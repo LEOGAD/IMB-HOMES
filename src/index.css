@@ -1,0 +1,50 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Inter:wght@100..900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-heading: "Playfair Display", "Georgia", serif;
+  --font-sans: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+
+  --color-primary: #0B1D3A;
+  --color-accent: #9E1B1B;
+  --color-support: #FAF8F5;
+  --color-secondary: #E6E6E6;
+}
+
+@layer base {
+  body {
+    @apply bg-support text-primary font-sans antialiased selection:bg-accent/20;
+    overflow-x: hidden;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading tracking-tight;
+  }
+}
+
+@layer components {
+  .btn-luxury-primary {
+    @apply bg-white text-primary px-8 py-4 text-[10px] md:text-xs font-bold uppercase tracking-widest transition-all hover:bg-secondary border border-transparent shadow-sm inline-block;
+  }
+  
+  .btn-luxury-outline {
+    @apply bg-transparent text-white border border-white/40 px-8 py-4 text-[10px] md:text-xs font-bold uppercase tracking-widest transition-all hover:bg-white/10 backdrop-blur-sm inline-block;
+  }
+
+  .btn-luxury-red {
+    @apply bg-accent text-white px-8 py-4 text-[10px] md:text-xs font-bold uppercase tracking-widest transition-all hover:brightness-110 shadow-lg inline-block;
+  }
+}
+
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
